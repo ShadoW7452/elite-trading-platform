@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elite-trading-platform"
+version = "0.1.0"
+description = "Modular monolith foundation for a risk-governed AI trading platform"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "OpenAI" }]
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn[standard]>=0.30.0,<1.0.0",
+  "sqlalchemy>=2.0.0,<3.0.0",
+  "alembic>=1.13.0,<2.0.0",
+  "pydantic>=2.7.0,<3.0.0",
+  "pydantic-settings>=2.3.0,<3.0.0",
+  "python-jose[cryptography]>=3.3.0,<4.0.0",
+  "passlib[bcrypt]>=1.7.4,<2.0.0",
+  "email-validator>=2.1.0,<3.0.0",
+  "orjson>=3.10.0,<4.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0,<9.0.0",
+  "httpx>=0.27.0,<1.0.0",
+  "pytest-asyncio>=0.23.0,<1.0.0",
+  "ruff>=0.6.0,<1.0.0",
+  "mypy>=1.10.0,<2.0.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apps*", "platform_core*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

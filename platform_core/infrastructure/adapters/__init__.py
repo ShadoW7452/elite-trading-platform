@@ -1,0 +1,1 @@
+"""Infrastructure adapter package marker."""

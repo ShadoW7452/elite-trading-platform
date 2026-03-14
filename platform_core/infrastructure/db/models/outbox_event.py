@@ -1,0 +1,19 @@
+from __future__ import annotations
+from datetime import datetime
+from sqlalchemy import Boolean, DateTime, Integer, String, Text, func
+from sqlalchemy.orm import Mapped, mapped_column
+from platform_core.infrastructure.db.base import Base
+class OutboxEvent(Base):
+    __tablename__='outbox_events'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    event_id: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    event_type: Mapped[str] = mapped_column(String(128), index=True)
+    aggregate_id: Mapped[str] = mapped_column(String(64), index=True)
+    correlation_id: Mapped[str] = mapped_column(String(64), index=True)
+    causation_id: Mapped[str|None] = mapped_column(String(64), nullable=True)
+    payload_json: Mapped[str] = mapped_column(Text)
+    published: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    retry_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_attempt_at: Mapped[datetime|None] = mapped_column(DateTime(timezone=True), nullable=True)
+    published_at: Mapped[datetime|None] = mapped_column(DateTime(timezone=True), nullable=True)
